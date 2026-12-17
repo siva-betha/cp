@@ -1,0 +1,42 @@
+/*
+ * Interface tokens. Every interface color comes from here.
+ * All neutrals have zero chroma so they never bias how a user's color reads.
+ * light-dark() picks the value from the element's color-scheme, which follows
+ * the system setting unless <html data-theme="light|dark"> overrides it.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg-base: light-dark(#ffffff, #111111);
+  --bg-surface: light-dark(#f6f6f6, #1a1a1a);
+  --bg-raised: light-dark(#ffffff, #222222);
+  --bg-hover: light-dark(#ededed, #2a2a2a);
+
+  --text-primary: light-dark(#111111, #f2f2f2);
+  --text-muted: light-dark(#5c5c5c, #a3a3a3);
+
+  --accent-primary: light-dark(#111111, #f2f2f2);
+  --accent-contrast: light-dark(#ffffff, #111111);
+
+  --border-default: light-dark(#e2e2e2, #2e2e2e);
+  --border-strong: light-dark(#8a8a8a, #6e6e6e);
+  --focus-ring: light-dark(#111111, #ffffff);
+
+  --state-error: light-dark(#b42318, #ff8a7a);
+  --state-success: light-dark(#1a7f37, #6fdd8b);
+
+  /* Dimmed backdrop behind dialogs and sheets. */
+  --overlay: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.6));
+
+  /* Neutral checkerboard shown behind colors that have transparency. */
+  --checker-a: light-dark(#ffffff, #2a2a2a);
+  --checker-b: light-dark(#d9d9d9, #454545);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
